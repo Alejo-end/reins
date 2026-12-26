@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+tools/work
+tools/private
+
+# local only: the model build and the CAD renders
+tools/assemble.mjs
+tools/explode.mjs
+tools/pickguard-v2.mjs
+tools/receiver-v2.mjs
+tools/solids.mjs
+tools/images.mjs
+tools/mustang.json
+tools/mustang-fit/

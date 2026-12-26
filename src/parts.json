@@ -1,0 +1,1804 @@
+[
+ {
+  "name": "G_Board",
+  "unit": "guitar",
+  "layer": "board",
+  "colour": null,
+  "order": 4,
+  "explode": [
+   0,
+   0,
+   -40
+  ],
+  "tris": 16410,
+  "min": [
+   74.46,
+   -15.7,
+   -57.91
+  ],
+  "max": [
+   145.94,
+   7.52,
+   -15.09
+  ],
+  "away": [
+   0,
+   -52.12,
+   0
+  ],
+  "rank": 3
+ },
+ {
+  "name": "G_OLED",
+  "unit": "guitar",
+  "layer": "board",
+  "colour": null,
+  "tris": 318,
+  "min": [
+   112.34,
+   -6.1,
+   -48.77
+  ],
+  "max": [
+   145.39,
+   5.53,
+   -16.1
+  ],
+  "away": [
+   0,
+   21.597,
+   0
+  ],
+  "rank": 1,
+  "order": 2.5
+ },
+ {
+  "name": "G_Ring",
+  "unit": "guitar",
+  "layer": "ring",
+  "colour": null,
+  "order": 8,
+  "explode": [
+   0,
+   0,
+   -30
+  ],
+  "tris": 5848,
+  "min": [
+   59.15,
+   -3.89,
+   -139.54
+  ],
+  "max": [
+   103.49,
+   -0.61,
+   -95.22
+  ],
+  "away": [
+   0,
+   -38.597,
+   0
+  ],
+  "rank": 7
+ },
+ {
+  "name": "R_Board",
+  "unit": "receiver",
+  "layer": "board",
+  "colour": null,
+  "order": 8,
+  "explode": [
+   0,
+   0,
+   0
+  ],
+  "tris": 26608,
+  "min": [
+   64.02,
+   -1.91,
+   50.35
+  ],
+  "max": [
+   151.74,
+   17.1,
+   117.24
+  ],
+  "away": [
+   0,
+   0,
+   0
+  ],
+  "rank": 6,
+  "ref": true
+ },
+ {
+  "name": "R_Jack",
+  "unit": "receiver",
+  "layer": "jack",
+  "colour": null,
+  "order": 9,
+  "explode": [
+   0,
+   0,
+   -14
+  ],
+  "tris": 11467,
+  "min": [
+   68.38,
+   -5.91,
+   13.35
+  ],
+  "max": [
+   147.38,
+   17.59,
+   48.35
+  ],
+  "away": [
+   0,
+   12.553,
+   0
+  ],
+  "rank": 7
+ },
+ {
+  "name": "G_Pickups",
+  "unit": "guitar",
+  "layer": "step0",
+  "colour": "#0f0f0f",
+  "order": 0,
+  "explode": [
+   0,
+   0,
+   0
+  ],
+  "tris": 1400,
+  "min": [
+   26.12,
+   -20,
+   -154.12
+  ],
+  "max": [
+   138.21,
+   8.5,
+   -79.6
+  ],
+  "away": [
+   0,
+   0,
+   0
+  ],
+  "rank": 0,
+  "base": true
+ },
+ {
+  "name": "G_Plate_PlyBottom",
+  "unit": "guitar",
+  "layer": "step1",
+  "colour": "#2b2e33",
+  "order": 1,
+  "explode": [
+   0,
+   0,
+   0
+  ],
+  "tris": 23948,
+  "min": [
+   -6.47,
+   -1.2,
+   -189.56
+  ],
+  "max": [
+   189.84,
+   1.4,
+   -2.12
+  ],
+  "away": [
+   0,
+   0,
+   0
+  ],
+  "rank": 0,
+  "base": true
+ },
+ {
+  "name": "G_Plate_PlyMiddle",
+  "unit": "guitar",
+  "layer": "step1",
+  "colour": "#f06b14",
+  "order": 1,
+  "explode": [
+   0,
+   0,
+   0
+  ],
+  "tris": 31232,
+  "min": [
+   -6.37,
+   1.4,
+   -189.46
+  ],
+  "max": [
+   189.74,
+   2,
+   -2.22
+  ],
+  "away": [
+   0,
+   0,
+   0
+  ],
+  "rank": 0,
+  "base": true
+ },
+ {
+  "name": "G_Plate_PlyTop",
+  "unit": "guitar",
+  "layer": "step1",
+  "colour": "#2b2e33",
+  "order": 1,
+  "explode": [
+   0,
+   0,
+   0
+  ],
+  "tris": 35312,
+  "min": [
+   -5.76,
+   2,
+   -188.86
+  ],
+  "max": [
+   189.13,
+   3,
+   -2.82
+  ],
+  "away": [
+   0,
+   0,
+   0
+  ],
+  "rank": 0,
+  "base": true
+ },
+ {
+  "name": "G_ButtonCap",
+  "unit": "guitar",
+  "layer": "step2",
+  "colour": "#f06b14",
+  "order": 2,
+  "explode": [
+   0,
+   0,
+   -26
+  ],
+  "tris": 1406,
+  "min": [
+   102.26,
+   -5,
+   -31.45
+  ],
+  "max": [
+   110.66,
+   5.6,
+   -23.11
+  ],
+  "away": [
+   0,
+   -32.603,
+   0
+  ],
+  "rank": 0
+ },
+ {
+  "name": "G_ControlFrame",
+  "unit": "guitar",
+  "layer": "step3",
+  "colour": "#2b2e33",
+  "order": 3,
+  "explode": [
+   0,
+   0,
+   30
+  ],
+  "tris": 6324,
+  "min": [
+   72.09,
+   3,
+   -59.37
+  ],
+  "max": [
+   147.15,
+   7.41,
+   -13.88
+  ],
+  "away": [
+   0,
+   31.13,
+   0
+  ],
+  "rank": 2
+ },
+ {
+  "name": "G_Hood",
+  "unit": "guitar",
+  "layer": "step3",
+  "colour": "#2b2e33",
+  "order": 3,
+  "explode": [
+   0,
+   0,
+   40
+  ],
+  "tris": 2616,
+  "min": [
+   72.09,
+   4.2,
+   -59.37
+  ],
+  "max": [
+   103.03,
+   10.3,
+   -22.89
+  ],
+  "away": [
+   0,
+   41.337,
+   0
+  ],
+  "rank": 2
+ },
+ {
+  "name": "G_BoardSpacers",
+  "unit": "guitar",
+  "layer": "step4",
+  "colour": "#595c61",
+  "order": 4,
+  "explode": [
+   0,
+   0,
+   -20
+  ],
+  "tris": 2688,
+  "min": [
+   74.41,
+   -8.05,
+   -56.93
+  ],
+  "max": [
+   118.89,
+   0,
+   -24.13
+  ],
+  "away": [
+   0,
+   -27.003,
+   0
+  ],
+  "rank": 3
+ },
+ {
+  "name": "G_Encoder_PEC12R",
+  "unit": "guitar",
+  "layer": "step4",
+  "colour": "#8c9199",
+  "order": 4,
+  "explode": [
+   0,
+   0,
+   -40
+  ],
+  "tris": 688,
+  "min": [
+   99.22,
+   -8.1,
+   -46.96
+  ],
+  "max": [
+   115.92,
+   6.9,
+   -30.27
+  ],
+  "away": [
+   0,
+   -52.12,
+   0
+  ],
+  "rank": 3,
+  "ride": "G_Board"
+ },
+ {
+  "name": "G_Button_B3SN",
+  "unit": "guitar",
+  "layer": "step4",
+  "colour": "#404045",
+  "order": 4,
+  "explode": [
+   0,
+   0,
+   -40
+  ],
+  "tris": 348,
+  "min": [
+   102.88,
+   -8.1,
+   -30.89
+  ],
+  "max": [
+   110.03,
+   -5,
+   -23.73
+  ],
+  "away": [
+   0,
+   -52.12,
+   0
+  ],
+  "rank": 3,
+  "ride": "G_Board"
+ },
+ {
+  "name": "G_Knob",
+  "unit": "guitar",
+  "layer": "step5",
+  "colour": "#f06b14",
+  "order": 5,
+  "explode": [
+   0,
+   0,
+   52
+  ],
+  "tris": 3490,
+  "min": [
+   101.37,
+   1,
+   -44.81
+  ],
+  "max": [
+   113.77,
+   14.2,
+   -32.41
+  ],
+  "away": [
+   0,
+   57.636,
+   0
+  ],
+  "rank": 4
+ },
+ {
+  "name": "G_Switch_EG1201",
+  "unit": "guitar",
+  "layer": "step6",
+  "colour": "#595c61",
+  "order": 6,
+  "explode": [
+   0,
+   0,
+   -22
+  ],
+  "tris": 1748,
+  "min": [
+   71.81,
+   -8.5,
+   -83.9
+  ],
+  "max": [
+   90.81,
+   4,
+   -78.1
+  ],
+  "away": [
+   0,
+   -31.003,
+   0
+  ],
+  "rank": 5
+ },
+ {
+  "name": "G_Diffuser",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": "#f2f0e6",
+  "order": 7,
+  "explode": [
+   0,
+   0,
+   -16
+  ],
+  "tris": 2230,
+  "min": [
+   57.22,
+   -2.15,
+   -141.47
+  ],
+  "max": [
+   105.41,
+   3,
+   -93.28
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6
+ },
+ {
+  "name": "G_Pod",
+  "unit": "guitar",
+  "layer": "step9",
+  "colour": "#0d0d0e",
+  "order": 9,
+  "explode": [
+   0,
+   0,
+   -44
+  ],
+  "tris": 4176,
+  "min": [
+   52.27,
+   -4.2,
+   -148.84
+  ],
+  "max": [
+   107.58,
+   3,
+   -91.78
+  ],
+  "away": [
+   0,
+   -52.483,
+   0
+  ],
+  "rank": 8
+ },
+ {
+  "name": "G_PodBase",
+  "unit": "guitar",
+  "layer": "step9",
+  "colour": "#1a1a1c",
+  "order": 9,
+  "explode": [
+   0,
+   0,
+   -52
+  ],
+  "tris": 5324,
+  "min": [
+   52.27,
+   -9.4,
+   -148.84
+  ],
+  "max": [
+   107.58,
+   -4.2,
+   -91.72
+  ],
+  "away": [
+   0,
+   -52.483,
+   0
+  ],
+  "rank": 8,
+  "ride": "G_Pod"
+ },
+ {
+  "name": "G_ToF_Board",
+  "unit": "guitar",
+  "layer": "step10",
+  "colour": "#bf1a14",
+  "order": 10,
+  "explode": [
+   0,
+   0,
+   -58
+  ],
+  "tris": 740,
+  "min": [
+   67.44,
+   -10.2,
+   -131.25
+  ],
+  "max": [
+   95.18,
+   -5.7,
+   -103.5
+  ],
+  "away": [
+   0,
+   -63.184,
+   0
+  ],
+  "rank": 9
+ },
+ {
+  "name": "G_LiPo",
+  "unit": "guitar",
+  "layer": "step11",
+  "colour": "#9ea3ad",
+  "order": 11,
+  "explode": [
+   0,
+   0,
+   -78
+  ],
+  "tris": 348,
+  "min": [
+   62.08,
+   -16.9,
+   -133.46
+  ],
+  "max": [
+   100.54,
+   -12.15,
+   -101.29
+  ],
+  "away": [
+   -3.689,
+   -74.985,
+   37.62
+  ],
+  "rank": 10,
+  "ride": "G_BatteryCradle"
+ },
+ {
+  "name": "G_BatteryCradle",
+  "unit": "guitar",
+  "layer": "step12",
+  "colour": "#1f1f21",
+  "order": 12,
+  "explode": [
+   0,
+   0,
+   -88
+  ],
+  "tris": 5308,
+  "min": [
+   52.87,
+   -18.7,
+   -148.24
+  ],
+  "max": [
+   106.98,
+   -5.4,
+   -98.34
+  ],
+  "away": [
+   0,
+   -74.985,
+   0
+  ],
+  "rank": 11
+ },
+ {
+  "name": "G_SlideSwitches",
+  "unit": "guitar",
+  "layer": "step13",
+  "colour": "#8c8f94",
+  "order": 13,
+  "explode": [
+   0,
+   0,
+   -24
+  ],
+  "tris": 56,
+  "min": [
+   35.79,
+   -17.46,
+   -173.85
+  ],
+  "max": [
+   126.84,
+   9.53,
+   -161.15
+  ],
+  "away": [
+   0,
+   -36.533,
+   0
+  ],
+  "rank": 12
+ },
+ {
+  "name": "G_GuardScrews",
+  "unit": "guitar",
+  "layer": "step14",
+  "colour": "#121214",
+  "order": 14,
+  "explode": [
+   0,
+   0,
+   30
+  ],
+  "tris": 12510,
+  "min": [
+   3.31,
+   -12,
+   -184.14
+  ],
+  "max": [
+   184.57,
+   3.9,
+   -9.13
+  ],
+  "away": [
+   0,
+   57.543,
+   0
+  ],
+  "rank": 13
+ },
+ {
+  "name": "G_SlideScrews",
+  "unit": "guitar",
+  "layer": "step14",
+  "colour": "#121214",
+  "order": 14,
+  "explode": [
+   0,
+   0,
+   30
+  ],
+  "tris": 5560,
+  "min": [
+   37.2,
+   -6,
+   -170.45
+  ],
+  "max": [
+   125.42,
+   3.9,
+   -164.55
+  ],
+  "away": [
+   0,
+   21.501,
+   0
+  ],
+  "rank": 13
+ },
+ {
+  "name": "G_PickupScrews",
+  "unit": "guitar",
+  "layer": "step14",
+  "colour": "#121214",
+  "order": 14,
+  "explode": [
+   0,
+   0,
+   30
+  ],
+  "tris": 2672,
+  "min": [
+   30.91,
+   -1,
+   -157.75
+  ],
+  "max": [
+   133.3,
+   4.6,
+   -75.64
+  ],
+  "away": [
+   0,
+   16.503,
+   0
+  ],
+  "rank": 13
+ },
+ {
+  "name": "G_SlideCaps",
+  "unit": "guitar",
+  "layer": "step15",
+  "colour": "#f06b14",
+  "order": 15,
+  "explode": [
+   0,
+   0,
+   40
+  ],
+  "tris": 2104,
+  "min": [
+   53.51,
+   3.5,
+   -172
+  ],
+  "max": [
+   109.11,
+   11.13,
+   -163
+  ],
+  "away": [
+   0,
+   12.002,
+   0
+  ],
+  "rank": 14
+ },
+ {
+  "name": "R_Lid",
+  "unit": "receiver",
+  "layer": "step1",
+  "colour": "#2b2e33",
+  "order": 1,
+  "explode": [
+   0,
+   0,
+   45
+  ],
+  "tris": 38762,
+  "min": [
+   61.62,
+   -2.35,
+   19.55
+  ],
+  "max": [
+   154.14,
+   21,
+   120.44
+  ],
+  "away": [
+   0,
+   56.198,
+   0
+  ],
+  "rank": 0,
+  "base": true
+ },
+ {
+  "name": "R_Lid_accent",
+  "unit": "receiver",
+  "layer": "step1",
+  "colour": "#f06b14",
+  "order": 1,
+  "explode": [
+   0,
+   0,
+   45
+  ],
+  "tris": 8520,
+  "min": [
+   61.59,
+   20,
+   19.52
+  ],
+  "max": [
+   154.17,
+   20.45,
+   120.47
+  ],
+  "away": [
+   0,
+   56.198,
+   0
+  ],
+  "rank": 0,
+  "base": true
+ },
+ {
+  "name": "R_Bezel_ToF",
+  "unit": "receiver",
+  "layer": "step2",
+  "colour": "#0a0a0b",
+  "order": 2,
+  "explode": [
+   0,
+   0,
+   62
+  ],
+  "tris": 1940,
+  "min": [
+   79.1,
+   17.8,
+   91.49
+  ],
+  "max": [
+   105.2,
+   22.2,
+   117.59
+  ],
+  "away": [
+   0,
+   66.399,
+   0
+  ],
+  "rank": 0,
+  "turn": 1.570796
+ },
+ {
+  "name": "R_Insert_M3",
+  "unit": "receiver",
+  "layer": "step3",
+  "colour": "#cc9e40",
+  "order": 3,
+  "explode": [
+   0,
+   0,
+   32
+  ],
+  "tris": 4704,
+  "min": [
+   64.08,
+   -2.35,
+   31.55
+  ],
+  "max": [
+   151.67,
+   7.35,
+   116.47
+  ],
+  "away": [
+   0,
+   39.498,
+   0
+  ],
+  "rank": 1
+ },
+ {
+  "name": "R_LightBar",
+  "unit": "receiver",
+  "layer": "step4",
+  "colour": "#f2f0e6",
+  "order": 4,
+  "explode": [
+   0,
+   0,
+   58
+  ],
+  "tris": 700,
+  "min": [
+   71.09,
+   17.6,
+   58.73
+  ],
+  "max": [
+   78.29,
+   21,
+   110.33
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2
+ },
+ {
+  "name": "R_LightBaffle",
+  "unit": "receiver",
+  "layer": "step5",
+  "colour": "#1a1a1c",
+  "order": 5,
+  "explode": [
+   0,
+   0,
+   24
+  ],
+  "tris": 508,
+  "min": [
+   71.09,
+   5.31,
+   58.73
+  ],
+  "max": [
+   78.29,
+   17.6,
+   110.33
+  ],
+  "away": [
+   0,
+   18.796,
+   0
+  ],
+  "rank": 3
+ },
+ {
+  "name": "R_Button_MUTE",
+  "unit": "receiver",
+  "layer": "step6",
+  "colour": "#f06b14",
+  "order": 6,
+  "explode": [
+   0,
+   0,
+   56
+  ],
+  "tris": 1088,
+  "min": [
+   112.9,
+   8.91,
+   94.68
+  ],
+  "max": [
+   126.5,
+   22,
+   108.28
+  ],
+  "away": [
+   0,
+   24.847,
+   0
+  ],
+  "rank": 4
+ },
+ {
+  "name": "R_Button_MODE",
+  "unit": "receiver",
+  "layer": "step7",
+  "colour": "#f06b14",
+  "order": 7,
+  "explode": [
+   0,
+   0,
+   56
+  ],
+  "tris": 1088,
+  "min": [
+   130.33,
+   8.91,
+   94.17
+  ],
+  "max": [
+   143.93,
+   22,
+   107.77
+  ],
+  "away": [
+   0,
+   24.847,
+   0
+  ],
+  "rank": 5
+ },
+ {
+  "name": "R_Tray",
+  "unit": "receiver",
+  "layer": "step10",
+  "colour": "#2b2e33",
+  "order": 10,
+  "explode": [
+   0,
+   0,
+   -38
+  ],
+  "tris": 9936,
+  "min": [
+   61.62,
+   -8.2,
+   19.55
+  ],
+  "max": [
+   154.14,
+   5.5,
+   120.44
+  ],
+  "away": [
+   0,
+   -14.404,
+   0
+  ],
+  "rank": 8
+ },
+ {
+  "name": "R_Screw_M3x12",
+  "unit": "receiver",
+  "layer": "step11",
+  "colour": "#1a1a1c",
+  "order": 11,
+  "explode": [
+   0,
+   0,
+   -62
+  ],
+  "tris": 3460,
+  "min": [
+   63.33,
+   -8,
+   50.02
+  ],
+  "max": [
+   152.42,
+   7,
+   117.22
+  ],
+  "away": [
+   0,
+   -36.6,
+   0
+  ],
+  "rank": 9
+ },
+ {
+  "name": "R_Screw_M3x8",
+  "unit": "receiver",
+  "layer": "step12",
+  "colour": "#1a1a1c",
+  "order": 12,
+  "explode": [
+   0,
+   0,
+   -62
+  ],
+  "tris": 1384,
+  "min": [
+   69.63,
+   -8,
+   30.8
+  ],
+  "max": [
+   146.13,
+   3,
+   36.3
+  ],
+  "away": [
+   0,
+   -32.602,
+   0
+  ],
+  "rank": 10
+ },
+ {
+  "name": "R_Nut_Jack",
+  "unit": "receiver",
+  "layer": "step13",
+  "colour": "#1f1f1f",
+  "order": 13,
+  "explode": [
+   0,
+   28,
+   0
+  ],
+  "tris": 720,
+  "min": [
+   78.2,
+   -1.5,
+   15.55
+  ],
+  "max": [
+   137.56,
+   12.5,
+   19.55
+  ],
+  "away": [
+   0,
+   12.553,
+   -28
+  ],
+  "rank": 11,
+  "ride": "R_Jack"
+ },
+ {
+  "name": "R_Knob",
+  "unit": "receiver",
+  "layer": "step14",
+  "colour": "#f06b14",
+  "order": 14,
+  "explode": [
+   0,
+   0,
+   75
+  ],
+  "tris": 2418,
+  "min": [
+   109.65,
+   12,
+   66.97
+  ],
+  "max": [
+   124.65,
+   30.3,
+   81.96
+  ],
+  "away": [
+   0,
+   72.199,
+   0
+  ],
+  "rank": 12
+ },
+ {
+  "name": "R_Foot",
+  "unit": "receiver",
+  "layer": "step15",
+  "colour": "#1f1f1f",
+  "order": 15,
+  "explode": [
+   0,
+   0,
+   -70
+  ],
+  "tris": 1328,
+  "min": [
+   65.62,
+   -10.1,
+   23.55
+  ],
+  "max": [
+   150.14,
+   -7.6,
+   116.44
+  ],
+  "away": [
+   0,
+   -43.996,
+   0
+  ],
+  "rank": 13
+ },
+ {
+  "name": "G_LED_0",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   87.42,
+   2.75,
+   -102.45
+  ],
+  "max": [
+   91.62,
+   3.05,
+   -98.25
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_1",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   93.31,
+   2.75,
+   -106.88
+  ],
+  "max": [
+   97.51,
+   3.05,
+   -102.68
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_2",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   97.05,
+   2.75,
+   -113.24
+  ],
+  "max": [
+   101.25,
+   3.05,
+   -109.04
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_3",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   98.08,
+   2.75,
+   -120.54
+  ],
+  "max": [
+   102.28,
+   3.05,
+   -116.34
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_4",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   96.24,
+   2.75,
+   -127.68
+  ],
+  "max": [
+   100.44,
+   3.05,
+   -123.48
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_5",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   91.8,
+   2.75,
+   -133.57
+  ],
+  "max": [
+   96,
+   3.05,
+   -129.37
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_6",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   85.45,
+   2.75,
+   -137.32
+  ],
+  "max": [
+   89.65,
+   3.05,
+   -133.12
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_7",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   78.15,
+   2.75,
+   -138.34
+  ],
+  "max": [
+   82.35,
+   3.05,
+   -134.14
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_8",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   71.01,
+   2.75,
+   -136.5
+  ],
+  "max": [
+   75.21,
+   3.05,
+   -132.3
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_9",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   65.11,
+   2.75,
+   -132.06
+  ],
+  "max": [
+   69.31,
+   3.05,
+   -127.86
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_10",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   61.37,
+   2.75,
+   -125.71
+  ],
+  "max": [
+   65.57,
+   3.05,
+   -121.51
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_11",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   60.34,
+   2.75,
+   -118.41
+  ],
+  "max": [
+   64.54,
+   3.05,
+   -114.21
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_12",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   62.19,
+   2.75,
+   -111.27
+  ],
+  "max": [
+   66.39,
+   3.05,
+   -107.07
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_13",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   66.62,
+   2.75,
+   -105.38
+  ],
+  "max": [
+   70.82,
+   3.05,
+   -101.18
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_14",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   72.98,
+   2.75,
+   -101.63
+  ],
+  "max": [
+   77.18,
+   3.05,
+   -97.43
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "G_LED_15",
+  "unit": "guitar",
+  "layer": "step7",
+  "colour": null,
+  "tris": 96,
+  "min": [
+   80.28,
+   2.75,
+   -100.6
+  ],
+  "max": [
+   84.48,
+   3.05,
+   -96.4
+  ],
+  "away": [
+   0,
+   -30.053,
+   0
+  ],
+  "rank": 6,
+  "ride": "G_Diffuser"
+ },
+ {
+  "name": "R_LED_0",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   60.1
+  ],
+  "max": [
+   76.89,
+   21.05,
+   64.5
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_1",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   66.45
+  ],
+  "max": [
+   76.89,
+   21.05,
+   70.85
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_2",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   72.8
+  ],
+  "max": [
+   76.89,
+   21.05,
+   77.2
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_3",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   79.15
+  ],
+  "max": [
+   76.89,
+   21.05,
+   83.55
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_4",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   85.5
+  ],
+  "max": [
+   76.89,
+   21.05,
+   89.9
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_5",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   91.85
+  ],
+  "max": [
+   76.89,
+   21.05,
+   96.25
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_6",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   98.2
+  ],
+  "max": [
+   76.89,
+   21.05,
+   102.6
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ },
+ {
+  "name": "R_LED_7",
+  "unit": "receiver",
+  "layer": "top",
+  "colour": null,
+  "tris": 12,
+  "min": [
+   72.49,
+   20.75,
+   104.55
+  ],
+  "max": [
+   76.89,
+   21.05,
+   108.95
+  ],
+  "away": [
+   0,
+   25.798,
+   0
+  ],
+  "rank": 2,
+  "ride": "R_LightBar"
+ }
+]
