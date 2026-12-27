@@ -254,7 +254,7 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
 .plate img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .plate-cover img { object-fit: cover; }
 .plate figcaption { margin-top: 10px; color: var(--mute); font-size: 0.86rem; font-weight: 650; }
-.plates-note { margin: 14px 0 0; color: var(--faint); font-size: 0.82rem; }
+.plates-note { margin: 14px 0 0; color: var(--mute); font-size: 0.82rem; }
 
 .state { margin-top: 48px; }
 .state-title { margin: 0 0 18px; font: 850 clamp(26px, 2.6vw, 34px)/1.1 var(--sans); letter-spacing: -0.02em; }

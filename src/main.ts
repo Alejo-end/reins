@@ -188,7 +188,7 @@ tick();
 const STEPS: [string, string, string][] = [
   ["done", "Guitar side", "Plays over USB and wireless."],
   ["done", "First box", "Built and playing with the guitar."],
-  ["now", "Two new boxes", "New boards are being made, with new firmware for them."],
+  ["now", "Two new boxes", "New boards are being ordered, with new firmware for them."],
   ["next", "Pickguard and case", "Drawn and ready to print. Next: the first full set."],
 ];
 const STEP_WORD: Record<string, string> = { done: "Done", now: "Now", next: "Next" };
