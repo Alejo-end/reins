@@ -1,5 +1,5 @@
-// The line drawing of the hand demo, drawn the way the lid prints: thin lines, orange where
-// something happens, labels in capitals. It reads the demo in reins.ts.
+// The line drawing of the hand demo, drawn the way the lid prints: thin grey lines, full white
+// where something happens, labels in capitals. It reads the demo in reins.ts.
 import { NEAR, FAR, RING, type Rgb } from "./reins";
 
 const NS = "http://www.w3.org/2000/svg";

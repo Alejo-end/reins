@@ -7,8 +7,10 @@
 import * as THREE from "three";
 import { handGeometry } from "./hand";
 
-const ORANGE = new THREE.Color(0xf26b14);
+// light only, no hue: the page is black and white like the print on the lid
 const PALE = new THREE.Color(0xf4f2ec);
+const SILVER = new THREE.Color(0xb9bcc2); // a cooler grey, so the hand and the guitar read apart
+const FIELD = new THREE.Color(0x8c8b88); // the rings on the table: dimmer, they add up where they cross
 
 const ghostVert = /* glsl */ `
   varying vec3 vN;
@@ -37,7 +39,7 @@ const ghostFrag = /* glsl */ `
     gl_FragColor = vec4(c, max(c.r, max(c.g, c.b)));
   }
 `;
-function ghost(fade: boolean, rim = PALE.clone().lerp(ORANGE, 0.25)) {
+function ghost(fade: boolean, rim = PALE.clone().lerp(SILVER, 0.25)) {
   return new THREE.ShaderMaterial({
     vertexShader: ghostVert,
     fragmentShader: ghostFrag,
@@ -87,14 +89,14 @@ export class Hand {
   private handMat = new THREE.ShaderMaterial({
     vertexShader: handVert,
     fragmentShader: handFrag,
-    uniforms: { uRim: { value: PALE.clone().lerp(ORANGE, 0.18) }, uOpacity: { value: 0 } },
+    uniforms: { uRim: { value: PALE.clone() }, uOpacity: { value: 0 } },
     transparent: true,
     depthWrite: false,
     depthFunc: THREE.LessEqualDepth,
     blending: THREE.AdditiveBlending,
     premultipliedAlpha: true,
   });
-  private coneMat = ghost(true, ORANGE.clone().lerp(PALE, 0.2));
+  private coneMat = ghost(true, PALE.clone());
   private heightNow = 200;
   height = 200; // mm above the sensor window
   opacity = 0;
@@ -220,7 +222,7 @@ export class Field {
         uOpacity: { value: 0 },
         uPG: { value: new Array(8).fill(-100) },
         uPB: { value: new Array(8).fill(-100) },
-        uColor: { value: ORANGE.clone() },
+        uColor: { value: FIELD.clone() },
       },
       transparent: true,
       depthWrite: false,
@@ -311,7 +313,7 @@ export class GuitarGhost {
   opacity = 0;
   private opNow = 0;
   constructor(g: GuitarShape) {
-    const rim = PALE.clone().lerp(ORANGE, 0.3);
+    const rim = PALE.clone().lerp(SILVER, 0.6);
     const solid = (k: number) => {
       const m = new THREE.ShaderMaterial({
         vertexShader: edgeVert, fragmentShader: edgeFrag,
