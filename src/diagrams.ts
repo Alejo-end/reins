@@ -27,7 +27,7 @@ const isOff = (c: Rgb) => c[0] + c[1] + c[2] < 3;
 
 // ---- the hand over the guitar's sensor, in section, and the ring from above -------------------
 export function handDiagram(host: HTMLElement) {
-  const el = svg(host, "0 0 400 226", "The hand over the guitar's sensor, in section, with the distance scale and the 16 LED ring seen from above");
+  const el = svg(host, "0 0 400 226", "Section view of a hand over the pickguard sensor, with a height scale and the 16 LED ring seen from above");
   const Y0 = 196, K = 0.29; // the body top, px per mm
   const X = 150; // the sensor's axis
   const yOf = (mm: number) => Y0 - 6 - mm * K;

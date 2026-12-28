@@ -12,7 +12,7 @@ grey shadow becomes a darker shadow on the dark ground. At the outline the edge 
 from the old ground (an alpha from the nearest pure part and pure ground colours), so no light
 fringe is left. The part itself is not touched.
 
-  uv run tools/dark-ground.py in.png out.png [--floor 90] [--ground 221,219,217]
+  uv run tools/dark-ground.py in.png out.png [--floor 90] [--ground 221,219,217] [--halo 0]
 """
 import argparse
 
@@ -29,6 +29,8 @@ ap.add_argument("--centre", type=float, default=27, help="new ground at the midd
 ap.add_argument("--edge", type=float, default=17, help="new ground at the corners")
 ap.add_argument("--holes", type=int, default=400, help="enclosed flat ground larger than this many pixels is a hole")
 ap.add_argument("--band", type=int, default=3, help="width of the edge band that is unmixed, px")
+ap.add_argument("--halo", type=float, default=0, help="a soft light just outside the outline, added to the ground, 0 to 255")
+ap.add_argument("--halo-r", type=float, default=0.012, help="how far the halo reaches, as a share of the width")
 o = ap.parse_args()
 
 a = np.asarray(Image.open(o.src).convert("RGB")).astype(np.float32)
@@ -76,7 +78,11 @@ yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
 r = np.hypot((xx - w / 2) / (w / 2), (yy - h / 2) / (h / 2)) / np.sqrt(2)
 N = o.edge + (o.centre - o.edge) * (1 - np.clip(r, 0, 1) ** 1.6)
 share = np.clip(luma(Bg) / LG, 0, 1.05)
-NB = (N * share)[..., None].repeat(3, 2)
+NB = N * share
+# a soft light just outside the outline, so a dark part keeps its shape on the dark ground
+if o.halo:
+    NB = NB + o.halo * np.exp(-d_to_part / (o.halo_r * w))
+NB = NB[..., None].repeat(3, 2)
 out = a + (1 - alpha)[..., None] * (NB - Bg)
 # a whisper of noise on the ground so the gradient does not band once it is compressed
 rng = np.random.default_rng(1)

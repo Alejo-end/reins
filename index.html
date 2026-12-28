@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>REINS. Gesture MIDI for guitar</title>
-    <meta name="description" content="REINS turns the space over your guitar into a controller. Move your hand and the sound follows. Designed, built and coded by Alejandro de León." />
+    <meta name="description" content="REINS is a wireless gesture controller for guitar. A sensor in the pickguard reads the height of your hand and turns it into MIDI. Designed, built and coded by Alejandro de León." />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <meta property="og:title" content="REINS. Gesture MIDI for guitar" />
-    <meta property="og:description" content="Play the air over your guitar. A wireless gesture controller for guitarists, made end to end by one maker." />
+    <meta property="og:description" content="A wireless gesture controller for guitar. Move your hand over the strings to control effects and synths. Designed and built by one maker." />
     <meta property="og:image" content="https://alejo-end.github.io/reins/img/box-1600.webp" />
     <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
@@ -40,9 +40,9 @@
           <div class="hero-copy">
             <p class="status"><span class="dot" aria-hidden="true"></span>In development</p>
             <h1 class="wordmark"><span class="mark" aria-hidden="true"></span>REINS<span class="sr">. Gesture MIDI for guitar</span></h1>
-            <p class="hero-title">Play the air over your guitar.</p>
-            <p class="lede">Move your hand over the strings and the sound follows: a filter opens, a delay grows, a synth swells. No cable to the guitar, and its own sound stays untouched.</p>
-            <p class="hero-links"><a class="btn" href="#guitar">See how it plays</a><a class="quiet" href="#made">How it is made</a></p>
+            <p class="hero-title">A wireless gesture controller for guitar.</p>
+            <p class="lede">Move your hand over the strings to control a filter, a delay or a synth. Nothing is wired to the guitar, and its own sound is not changed.</p>
+            <p class="hero-links"><a class="btn" href="#guitar">See how it works</a><a class="quiet" href="#made">How it is made</a></p>
           </div>
           <p class="note note-on" id="stage-note"></p>
         </div>
@@ -52,11 +52,11 @@
         <article class="feature" data-view="guitar" data-side="left" id="guitar">
           <div class="copy">
             <p class="tag">Play</p>
-            <h2>Lift your hand. The sound follows.</h2>
-            <p>The pickguard sees how high your hand floats over the body, and a ring of light answers. Your picking hand stays where it is; the other one plays the effect, like a wah pedal in the air.</p>
+            <h2>Hand height is the control.</h2>
+            <p>A sensor in the pickguard measures how high your hand is over the body. A ring of 16 LEDs shows the value. One hand keeps picking while the other plays the effect, like a wah pedal you work by hand.</p>
             <div class="demo">
               <div class="diagram-host" data-diagram="hand"></div>
-              <label class="range"><span>Hand height</span><input type="range" min="0" max="600" step="1" value="240" data-hand aria-label="Hand height over the guitar, mm" /><output data-hand-out>240 mm</output></label>
+              <label class="range"><span>Hand height</span><input type="range" min="0" max="600" step="1" value="240" data-hand aria-label="Hand height over the guitar, in millimeters" /><output data-hand-out>240 mm</output></label>
               <p class="readout" aria-live="polite" data-hand-read>&nbsp;</p>
             </div>
           </div>
@@ -65,16 +65,16 @@
         <article class="feature" data-view="receiver" data-side="right" id="receiver">
           <div class="copy">
             <p class="tag">On the floor</p>
-            <h2>A small box joins in.</h2>
-            <p>The guitar talks to it without a cable. It plays into a computer or straight into a synth, and brings more to play with: a second hand over its lid, an expression pedal and two footswitches.</p>
+            <h2>The receiver.</h2>
+            <p>The guitar sends to it wirelessly. It connects to a computer or directly to a synth. It also adds controls: a second hand sensor in its lid, an expression pedal input and two footswitches.</p>
           </div>
         </article>
 
         <article class="feature feature-inside" data-view="stack" data-side="left" id="made">
           <div class="copy">
             <p class="tag">Made</p>
-            <h2>Hidden in a pickguard.</h2>
-            <p>Everything lives under a printed pickguard for a Squier Mustang. Two Mustang slide switches still pick the pickups, and the guitar still sounds like itself.</p>
+            <h2>Built into the pickguard.</h2>
+            <p>All the electronics sit under a 3D printed pickguard for a Squier Mustang. Two Mustang slide switches still select the pickups, and the guitar sounds the same.</p>
           </div>
         </article>
       </section>
@@ -83,50 +83,51 @@
         <header class="sec-head">
           <p class="tag">Made end to end</p>
           <h2 id="work-title">One maker, every layer.</h2>
-          <p class="sec-lede">The circuit boards, the printed cases, the firmware on both sides and this page: drawn, built and written by one person, around how it feels to play.</p>
+          <p class="sec-lede">Circuit boards, printed cases, firmware for both devices and this website. All designed, built and written by one person.</p>
         </header>
 
-        <div class="plates" tabindex="0" role="region" aria-label="Renders of the box and the pickguard">
+        <div class="plates" tabindex="0" role="region" aria-label="Renders of the receiver and the pickguard">
           <figure class="plate">
             <picture>
               <source type="image/avif" srcset="img/box-800.avif 800w, img/box-1600.avif 1600w" sizes="(min-width: 960px) 30vw, 72vw" />
-              <img src="img/box-800.webp" srcset="img/box-800.webp 800w, img/box-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="The REINS box: a charcoal printed case with the orange logo, a round sensor window, a screen, an orange knob and two orange buttons." loading="lazy" decoding="async" />
+              <img src="img/box-800.webp" srcset="img/box-800.webp 800w, img/box-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="The REINS receiver: a charcoal printed case with an orange logo, a round sensor window, a screen, a knob and two buttons." loading="lazy" decoding="async" />
             </picture>
-            <figcaption>The box, case version 2.</figcaption>
+            <figcaption><span class="n">01</span>Receiver, case version 2</figcaption>
           </figure>
           <figure class="plate">
             <picture>
               <source type="image/avif" srcset="img/box-back-800.avif 800w, img/box-back-1600.avif 1600w" sizes="(min-width: 960px) 30vw, 72vw" />
-              <img src="img/box-back-800.webp" srcset="img/box-back-800.webp 800w, img/box-back-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="The back of the box with three sockets: EXP, MIDI OUT and FOOT." loading="lazy" decoding="async" />
+              <img src="img/box-back-800.webp" srcset="img/box-back-800.webp 800w, img/box-back-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="The back of the receiver with three sockets: EXP, MIDI OUT and FOOT." loading="lazy" decoding="async" />
             </picture>
-            <figcaption>The back: EXP, MIDI OUT, FOOT.</figcaption>
+            <figcaption><span class="n">02</span>Receiver back: EXP, MIDI OUT, FOOT</figcaption>
           </figure>
           <figure class="plate">
             <picture>
               <source type="image/avif" srcset="img/pickguard-800.avif 800w, img/pickguard-1600.avif 1600w" sizes="(min-width: 960px) 30vw, 72vw" />
-              <img src="img/pickguard-800.webp" srcset="img/pickguard-800.webp 800w, img/pickguard-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="The REINS pickguard for a Squier Mustang seen from above, with the sensor ring between the pickups and two slide switches." loading="lazy" decoding="async" />
+              <img src="img/pickguard-800.webp" srcset="img/pickguard-800.webp 800w, img/pickguard-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="The REINS pickguard for a Squier Mustang, seen from above, with the sensor ring between the pickups and two slide switches." loading="lazy" decoding="async" />
             </picture>
-            <figcaption>The pickguard, version 3.</figcaption>
+            <figcaption><span class="n">03</span>Pickguard, version 3</figcaption>
           </figure>
           <figure class="plate plate-cover">
             <picture>
               <source type="image/avif" srcset="img/pickguard-controls-800.avif 800w, img/pickguard-controls-1600.avif 1600w" sizes="(min-width: 960px) 30vw, 72vw" />
-              <img src="img/pickguard-controls-800.webp" srcset="img/pickguard-controls-800.webp 800w, img/pickguard-controls-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="A close view of the pickguard controls: the screen, the orange knob and the mute button." loading="lazy" decoding="async" />
+              <img src="img/pickguard-controls-800.webp" srcset="img/pickguard-controls-800.webp 800w, img/pickguard-controls-1600.webp 1600w" sizes="(min-width: 960px) 30vw, 72vw" width="1600" height="1200" alt="Close view of the pickguard controls: the screen, the orange knob and the mute button." loading="lazy" decoding="async" />
             </picture>
-            <figcaption>Screen, knob and mute, on the pickguard.</figcaption>
+            <figcaption><span class="n">04</span>Pickguard controls: screen, knob, mute</figcaption>
           </figure>
-          
         </div>
-        <p class="plates-note">Renders from the CAD models. Photos of the built units come after the first assembly.</p>
+        <p class="plates-note">Renders from the CAD models. Photos will follow the first assembly.</p>
 
-        <div class="stage-ready">
-          <h3 class="state-title">Built for the stage</h3>
-          <p>No cable to the guitar while you play. Its own sound never passes through REINS. And the box is written to keep playing when something goes wrong: if the radio drops, held notes close; if a sensor stalls, it starts again while the music goes on.</p>
-        </div>
+        <div class="work-foot">
+          <div class="stage-ready">
+            <h3 class="state-title">Built for the stage</h3>
+            <p>Nothing is wired to the guitar, and its signal never passes through REINS. The firmware is written to recover during a show. If the radio drops, held notes are released. If a sensor stalls, it restarts while the music keeps playing.</p>
+          </div>
 
-        <div class="state">
-          <h3 class="state-title">Where it stands</h3>
-          <ol class="steps" data-steps></ol>
+          <div class="state">
+            <h3 class="state-title">Where it stands</h3>
+            <ol class="steps" data-steps></ol>
+          </div>
         </div>
       </section>
 
@@ -134,14 +135,14 @@
         <div class="about">
           <p class="tag">The maker</p>
           <h2 id="maker-title">Alejandro de León</h2>
-          <p>Alejandro makes tools for musicians: the electronics, the code and the object you hold. REINS sits next to Afterhear, a field recorder that keeps the past, and H2H, a MIDI interface for two computers.</p>
+          <p>Alejandro makes tools for musicians. He designs the electronics, writes the code and builds the enclosure. His other work includes H2H, a MIDI interface for two computers.</p>
           <p class="hero-links"><a class="btn" href="https://alejandrodeleon.space">See more work</a></p>
         </div>
       </section>
 
       <footer class="foot wide">
         <p class="foot-brand"><span class="mark" aria-hidden="true"></span>REINS</p>
-        <p>Boards in KiCad, cases in FreeCAD. Page made with three.js, GSAP and Lenis, set in Nunito, the same round letters as the lid. Built with Claude Code.</p>
+        <p class="foot-credit">Boards designed in KiCad, cases in FreeCAD. Website made with three.js, GSAP and Lenis, set in Hanken Grotesk and Nunito. Coded with Claude Code.</p>
         <p class="made"><a class="maker" href="https://alejandrodeleon.space" rel="author"><svg class="maker-mark" viewBox="-0.090 -0.090 2.400 2.400" width="24" height="24" role="img" aria-label="ADL monogram" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="0.250,1.570 0.670,0.570 1.090,1.570 0.250,1.570" vector-effect="non-scaling-stroke"/><polyline points="0.810,0.950 0.810,1.950" vector-effect="non-scaling-stroke"/><polyline points="0.810,0.950 1.060,0.950 1.060,0.950 1.125,0.954 1.189,0.967 1.251,0.988 1.310,1.017 1.364,1.053 1.414,1.096 1.457,1.146 1.493,1.200 1.522,1.259 1.543,1.321 1.556,1.385 1.560,1.450 1.556,1.515 1.543,1.579 1.522,1.641 1.493,1.700 1.457,1.754 1.414,1.804 1.364,1.847 1.310,1.883 1.251,1.912 1.189,1.933 1.125,1.946 1.060,1.950 0.810,1.950" vector-effect="non-scaling-stroke"/><polyline points="1.370,0.270 1.370,1.270 1.970,1.270" vector-effect="non-scaling-stroke"/><polyline points="1.920,0.000 1.940,0.001 1.959,0.003 1.979,0.006 1.998,0.010 2.016,0.016 2.035,0.023 2.053,0.031 2.070,0.040 2.087,0.051 2.103,0.062 2.118,0.074 2.132,0.088 2.146,0.102 2.158,0.117 2.169,0.133 2.180,0.150 2.189,0.167 2.197,0.185 2.204,0.204 2.210,0.222 2.214,0.241 2.217,0.261 2.219,0.280 2.220,0.300 2.220,1.920 2.219,1.940 2.217,1.959 2.214,1.979 2.210,1.998 2.204,2.016 2.197,2.035 2.189,2.053 2.180,2.070 2.169,2.087 2.158,2.103 2.146,2.118 2.132,2.132 2.118,2.146 2.103,2.158 2.087,2.169 2.070,2.180 2.053,2.189 2.035,2.197 2.016,2.204 1.998,2.210 1.979,2.214 1.959,2.217 1.940,2.219 1.920,2.220 0.300,2.220 0.280,2.219 0.261,2.217 0.241,2.214 0.222,2.210 0.204,2.204 0.185,2.197 0.167,2.189 0.150,2.180 0.133,2.169 0.117,2.158 0.102,2.146 0.088,2.132 0.074,2.118 0.062,2.103 0.051,2.087 0.040,2.070 0.031,2.053 0.023,2.035 0.016,2.016 0.010,1.998 0.006,1.979 0.003,1.959 0.001,1.940 0.000,1.920 0.000,0.300 0.001,0.280 0.003,0.261 0.006,0.241 0.010,0.222 0.016,0.204 0.023,0.185 0.031,0.167 0.040,0.150 0.051,0.133 0.062,0.117 0.074,0.102 0.088,0.088 0.102,0.074 0.117,0.062 0.133,0.051 0.150,0.040 0.167,0.031 0.185,0.023 0.204,0.016 0.222,0.010 0.241,0.006 0.261,0.003 0.280,0.001 0.300,0.000 1.920,0.000" vector-effect="non-scaling-stroke"/></svg><span>Made by Alejandro?</span></a></p>
       </footer>
     </main>

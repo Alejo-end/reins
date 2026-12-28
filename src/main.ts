@@ -73,7 +73,7 @@ if (!reduce) {
 
 // ---- the stage: apart, together, linked -----------------------------------------------------------
 const note = $("#stage-note");
-note.textContent = "Two parts. No cable between them.";
+note.textContent = "Two parts, connected without a cable.";
 let stageHand = false;
 const stage = (p: number) => {
   scene.progress = p;
@@ -174,7 +174,7 @@ reins.addEventListener("packet", () => scene.pulse("guitar"));
 function update() {
   const now = performance.now();
   drawHand(reins.hand, reins.ringPixels(now));
-  if (reins.hand != null) handRead.textContent = `The effect at ${Math.round((reins.dist / 127) * 100)} %.`;
+  if (reins.hand != null) handRead.textContent = `Effect level: ${Math.round((reins.dist / 127) * 100)}%`;
 }
 reins.addEventListener("change", update);
 // the lights breathe on their own: the drawings follow them while the page shows them
@@ -186,10 +186,10 @@ tick();
 
 // where the project stands
 const STEPS: [string, string, string][] = [
-  ["done", "Guitar side", "Plays over USB and wireless."],
-  ["done", "First box", "Built and playing with the guitar."],
-  ["now", "Two new boxes", "New boards are being ordered, with new firmware for them."],
-  ["next", "Pickguard and case", "Drawn and ready to print. Next: the first full set."],
+  ["done", "Guitar unit", "Works over USB and wireless."],
+  ["done", "First receiver", "Built and working with the guitar."],
+  ["now", "Two new receivers", "New boards are being ordered, with firmware to match."],
+  ["next", "Pickguard and case", "Designed and ready to print. Next is the first complete set."],
 ];
 const STEP_WORD: Record<string, string> = { done: "Done", now: "Now", next: "Next" };
 $("[data-steps]").innerHTML = STEPS.map(([k, t, d]) => `<li class="step step-${k}"><span class="step-k">${STEP_WORD[k]}</span><span class="step-t">${t}</span><span class="step-d">${d}</span></li>`).join("");
