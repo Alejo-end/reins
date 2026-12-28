@@ -19,4 +19,4 @@ npm run build      # the static site in dist/
 
 Copyright Alejandro de León. All rights reserved.
 
-The page is set in Nunito (SIL Open Font License 1.1, see `public/fonts/OFL.txt`).
+The page is set in Nunito and Hanken Grotesk, both under the SIL Open Font License 1.1 (see `public/fonts/OFL.txt` and `public/fonts/OFL-hanken-grotesk.txt`).

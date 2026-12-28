@@ -1,23 +1,22 @@
-/* REINS: black print and the white of the light bar, nothing else. The names and the labels are
-   set wide in Archivo (its width axis open to 125), the reading in Nunito, the free cousin of the
-   Arial Rounded Bold on the lid and the pickguard. A fine grain over the page and worn ink in the
-   big letters give it the feel of a photocopied gig poster, kept quiet. */
+/* REINS: black print and the white of the light bar, nothing else. Names, headings and labels are
+   set in Hanken Grotesk (OFL), a calm grotesk; the reading in Nunito, the free cousin of the Arial
+   Rounded Bold on the lid and the pickguard. A fine grain over the page and halftone bands where a
+   part begins give it a printed feel, kept quiet. */
 @font-face {
-  font-family: "Archivo Wide";
-  src: url("/fonts/archivo-wide.woff2") format("woff2-variations");
-  font-weight: 500 900;
-  font-stretch: 100% 125%;
+  font-family: "Hanken Grotesk";
+  src: url("/fonts/hanken-grotesk.woff2") format("woff2-variations");
+  font-weight: 500 700;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2122, U+2191, U+2193, U+2212;
 }
-/* a wide fallback, so the names hold their place while the face arrives */
+/* a fallback with Hanken's measures, so the headings hold their place while the face arrives */
 @font-face {
-  font-family: "Archivo Fallback";
+  font-family: "Hanken Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial");
-  size-adjust: 118%;
-  ascent-override: 76%;
-  descent-override: 20%;
+  size-adjust: 94%;
+  ascent-override: 106%;
+  descent-override: 32%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -46,17 +45,17 @@
   --ink-2: #bdbab3;     /* 10:1 on the ground */
   --mute: #8f8d89;      /* 6:1 on the ground */
   --faint: #4a4a4a;     /* lines only, never words */
-  --plate: #dddbd9;     /* the ground of the renders */
+  --plate: #131313;     /* the ground of the renders (tools/dark-ground.py) */
   --rule: rgb(242 240 234 / 0.1);
   --rule-2: rgb(242 240 234 / 0.22);
   --gutter: 22px;
   --measure: 33rem;
   --max: 1360px;
   --sans: "Nunito Variable", "Nunito Fallback", "Nunito", system-ui, sans-serif;
-  --wide: "Archivo Wide", "Archivo Fallback", "Arial Black", system-ui, sans-serif;
+  --display: "Hanken Grotesk", "Hanken Fallback", system-ui, sans-serif;
   /* grain: a tile of fine noise, white specks of varied strength */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  /* worn ink: a mask that is solid with small voids, like toner that did not take */
+  /* worn ink: a mask that is solid with small voids, like toner that did not take (the halftone bands) */
   --wear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 10.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
@@ -87,7 +86,7 @@ b { font-weight: 750; }
 
 /* labels: capitals with air, like MIDI OUT and EXP on the lid */
 .tag, .legend-head, .status {
-  margin: 0; font: 750 0.68rem/1.4 var(--wide); font-stretch: 125%; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink);
+  margin: 0; font: 600 0.7rem/1.4 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink);
 }
 .tag { display: flex; align-items: center; gap: 12px; }
 .tag::before { content: ""; width: 28px; height: 2px; background: currentColor; flex: none; }
@@ -103,13 +102,13 @@ b { font-weight: 750; }
 .btn {
   display: inline-flex; align-items: center; gap: 0.8em; min-height: 48px; padding: 0 24px;
   border-radius: 0; background: var(--ink); color: #0a0a0a; text-decoration: none;
-  font: 800 0.74rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.14em; text-transform: uppercase;
+  font: 650 0.74rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase;
   transition: background 0.2s, transform 0.2s;
 }
 .btn::after { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-left: 0.1em; }
 .btn:hover { background: var(--ink-hi); color: #000; }
 .btn:active { transform: translateY(1px); }
-.quiet { color: var(--ink); text-decoration: none; font: 750 0.74rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.14em; text-transform: uppercase; padding: 16px 2px; border-bottom: 2px solid var(--rule-2); }
+.quiet { color: var(--ink); text-decoration: none; font: 650 0.74rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; padding: 16px 2px; border-bottom: 2px solid var(--rule-2); }
 .quiet:hover { border-color: var(--ink); }
 
 /* ---- the bar ---------------------------------------------------------------------------------- */
@@ -121,10 +120,10 @@ b { font-weight: 750; }
   transition: background 0.35s, border-color 0.35s, -webkit-backdrop-filter 0.35s, backdrop-filter 0.35s;
 }
 .scrolled .bar { background: rgb(10 10 10 / 0.8); border-color: var(--rule); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
-.bar-mark { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink); text-decoration: none; font: 900 1rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.08em; opacity: 0; transition: opacity 0.35s; }
+.bar-mark { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink); text-decoration: none; font: 700 1.02rem/1 var(--display); letter-spacing: 0.04em; opacity: 0; transition: opacity 0.35s; }
 .scrolled .bar-mark { opacity: 1; }
 .bar-nav { display: flex; gap: 18px; margin-left: auto; }
-.bar-nav a { color: var(--ink-2); text-decoration: none; font: 700 0.66rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.18em; text-transform: uppercase; padding: 12px 0; }
+.bar-nav a { color: var(--ink-2); text-decoration: none; font: 600 0.7rem/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; padding: 12px 0; }
 .bar-nav a:hover { color: var(--ink); }
 
 /* ---- the scene: one fixed canvas behind the page --------------------------------------------- */
@@ -150,24 +149,19 @@ main { position: relative; z-index: 1; }
 .status { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-hi); box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5); animation: dot 2.4s ease-out infinite; }
 @keyframes dot { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5); } 70%, 100% { box-shadow: 0 0 0 9px rgb(255 255 255 / 0); } }
-/* the big letters: worn ink and a second pass of the press, a hair off register */
-.wordmark, .copy h2, .sec-head h2, .about h2 {
-  -webkit-mask: var(--wear) 0 0 / 240px 240px repeat; mask: var(--wear) 0 0 / 240px 240px repeat;
-  text-shadow: 0.03em 0.022em 0 rgb(242 240 234 / 0.16);
-}
 .wordmark {
   display: flex; align-items: center; gap: 0.22em;
-  margin: 14px 0 0; color: var(--ink); font: 900 clamp(50px, 7.4vw, 108px)/1.04 var(--wide); font-stretch: 125%; letter-spacing: 0.02em;
+  margin: 14px 0 0; color: var(--ink); font: 650 clamp(56px, 7.6vw, 112px)/1 var(--display); letter-spacing: -0.03em;
 }
 .wordmark .mark { width: 1.2em; height: 0.62em; }
-.hero-title { margin: 14px 0 0; font: 800 clamp(20px, 2.2vw, 30px)/1.15 var(--wide); font-stretch: 125%; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
+.hero-title { margin: 14px 0 0; font: 550 clamp(22px, 2.3vw, 32px)/1.18 var(--display); letter-spacing: -0.012em; text-wrap: balance; }
 .lede { margin: 16px 0 0; max-width: 33rem; font-size: 1rem; line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 24px 0 0; }
 .note {
   position: absolute; left: var(--gutter); right: var(--gutter); bottom: 40px; margin: 0;
   opacity: 0; visibility: hidden; text-align: center;
 }
-.note-on { font: 800 clamp(18px, 2.1vw, 28px)/1.2 var(--wide); font-stretch: 125%; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.note-on { font: 550 clamp(20px, 2.2vw, 30px)/1.2 var(--display); letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
 
 /* ---- the sections ------------------------------------------------------------------------------- */
 #features { position: relative; padding: 0 var(--gutter); }
@@ -179,7 +173,7 @@ main { position: relative; z-index: 1; }
   background: linear-gradient(to bottom, rgb(10 10 10 / 0), rgb(10 10 10 / 0.94) 56px, rgb(10 10 10 / 0.94) calc(100% - 30px), rgb(10 10 10 / 0));
 }
 .copy > * { margin: 0; }
-.copy h2 { margin-top: 16px; font: 900 clamp(28px, 3vw, 44px)/0.98 var(--wide); font-stretch: 125%; letter-spacing: -0.005em; text-transform: uppercase; text-wrap: balance; }
+.copy h2 { margin-top: 16px; font: 600 clamp(32px, 3.3vw, 50px)/1.04 var(--display); letter-spacing: -0.025em; text-wrap: balance; }
 .copy > p:not(.tag) { margin-top: 16px; color: var(--ink-2); text-wrap: pretty; }
 .copy > .demo, .copy > .parts { margin-top: 26px; }
 
@@ -189,7 +183,7 @@ main { position: relative; z-index: 1; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
 .readout { margin: 0; min-height: 1.6em; font: 650 0.86rem/1.6 var(--sans); color: var(--mute); }
 
-.range { display: grid; grid-template-columns: auto 1fr 4.6rem; align-items: center; gap: 14px; font: 750 0.62rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mute); }
+.range { display: grid; grid-template-columns: auto 1fr 4.6rem; align-items: center; gap: 14px; font: 600 0.66rem/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
 .range output { text-align: right; letter-spacing: 0; text-transform: none; font: 750 0.92rem/1 var(--sans); color: var(--ink); }
 .range input { width: 100%; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; height: 32px; cursor: pointer; }
 .range input::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--rule-2); }
@@ -202,7 +196,7 @@ main { position: relative; z-index: 1; }
   border: 1px solid var(--rule-2);
 }
 .seg button, .key-btn, .text-btn {
-  font: 750 0.66rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+  font: 600 0.68rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
   padding: 12px 16px; border: 0; border-radius: 0; background: transparent; color: var(--mute); transition: color 0.2s, background 0.2s;
 }
 .seg button:hover, .key-btn:hover, .text-btn:hover { color: var(--ink); }
@@ -251,7 +245,7 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
 .feature-inside { min-height: 125svh; }
 .parts summary {
   display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
-  font: 750 0.7rem/1 var(--wide); font-stretch: 125%; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); padding: 12px 0;
+  font: 600 0.72rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); padding: 12px 0;
 }
 .parts summary::-webkit-details-marker { display: none; }
 .parts summary::before {
@@ -261,12 +255,12 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
 .parts[open] summary::before { transform: rotate(45deg); }
 .layers { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: l; }
 .layers li { counter-increment: l; display: grid; grid-template-columns: 2.4em 1fr; padding: 9px 0; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.93rem; }
-.layers li::before { content: counter(l, decimal-leading-zero); color: var(--ink); font: 800 0.7rem/1.4 var(--wide); font-stretch: 125%; padding-top: 3px; }
+.layers li::before { content: counter(l, decimal-leading-zero); color: var(--ink); font: 600 0.74rem/1.4 var(--display); padding-top: 2px; }
 
 /* ---- after the sections: centred, the whole width --------------------------------------------------- */
 .wide { position: relative; z-index: 2; width: 100%; max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .sec-head { display: grid; gap: 18px; max-width: 64rem; margin-bottom: 44px; }
-.sec-head h2 { margin: 0; font: 900 clamp(32px, 5.4vw, 84px)/0.94 var(--wide); font-stretch: 125%; letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+.sec-head h2 { margin: 0; font: 600 clamp(38px, 5.6vw, 88px)/1 var(--display); letter-spacing: -0.032em; text-wrap: balance; }
 .sec-lede { margin: 0; color: var(--ink-2); font-size: 1.06rem; max-width: 38rem; text-wrap: pretty; }
 /* a halftone band where a part of the page begins, like the edge of a copied sheet */
 #work::before, #maker::before, .foot::before {
@@ -283,7 +277,7 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
 .stage-ready p, .about p:not(.tag):not(.hero-links) { margin: 0; color: var(--ink-2); text-wrap: pretty; }
 #maker { padding-top: 96px; padding-bottom: 88px; }
 .about { display: grid; gap: 16px; max-width: 46rem; }
-.about h2 { margin: 0; font: 900 clamp(28px, 4.4vw, 64px)/0.96 var(--wide); font-stretch: 125%; letter-spacing: -0.005em; text-transform: uppercase; text-wrap: balance; }
+.about h2 { margin: 0; font: 600 clamp(34px, 4.6vw, 68px)/1.02 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
 .about > p:not(.tag):not(.hero-links) { max-width: 38rem; }
 .about .hero-links { margin-top: 10px; }
 /* the renders: one row that scrolls sideways, so the section stays short */
@@ -301,10 +295,10 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
 .plates-note { margin: 14px 0 0; color: var(--mute); font-size: 0.82rem; }
 
 .state { margin-top: 48px; }
-.state-title { margin: 0 0 20px; font: 900 clamp(18px, 1.8vw, 24px)/1.15 var(--wide); font-stretch: 125%; letter-spacing: 0.03em; text-transform: uppercase; }
+.state-title { margin: 0 0 20px; font: 600 clamp(22px, 2vw, 28px)/1.15 var(--display); letter-spacing: -0.015em; }
 .steps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .step { display: grid; grid-template-columns: 4.4rem 1fr; column-gap: 16px; row-gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-.step-k { grid-row: span 2; display: inline-flex; align-items: center; gap: 8px; align-self: start; padding-top: 3px; font: 750 0.6rem/1.4 var(--wide); font-stretch: 125%; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+.step-k { grid-row: span 2; display: inline-flex; align-items: center; gap: 8px; align-self: start; padding-top: 3px; font: 600 0.64rem/1.4 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
 .step-k::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
 .step-done .step-k::before { background: currentColor; }
 .step-now .step-k { color: var(--ink-hi); }
@@ -315,7 +309,7 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
 
 .foot { display: grid; gap: 14px; padding-top: 0; padding-bottom: max(44px, env(safe-area-inset-bottom)); }
 .foot p { margin: 0; max-width: 40rem; color: var(--mute); font: 500 0.8rem/1.6 var(--sans); text-wrap: pretty; }
-.foot-brand { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink) !important; font: 900 1rem/1 var(--wide) !important; font-stretch: 125% !important; letter-spacing: 0.08em; }
+.foot-brand { display: inline-flex; align-items: center; gap: 0.5em; color: var(--ink) !important; font: 700 1.02rem/1 var(--display) !important; letter-spacing: 0.04em; }
 .maker { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); text-decoration: none; font-weight: 650; }
 .maker-mark { flex: none; color: var(--mute); transition: color 0.2s; }
 .maker:hover, .maker:hover .maker-mark { color: var(--ink); }
@@ -346,9 +340,9 @@ svg.line { display: block; width: 100%; height: auto; overflow: visible; }
   .feature { column-gap: 110px; }
 }
 
-/* ---- phone: the labels a little narrower, so the two links sit on one line ------------------------ */
+/* ---- phone: the labels a little tighter, so the two links sit on one line ------------------------- */
 @media (max-width: 959px) {
-  .btn, .quiet { font-stretch: 110%; letter-spacing: 0.1em; }
+  .btn, .quiet { letter-spacing: 0.08em; }
   .btn { padding: 0 18px; min-height: 46px; }
   .hero-title { margin-top: 10px; }
   .lede { margin-top: 12px; }
