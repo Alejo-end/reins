@@ -63,7 +63,7 @@ export class Reins extends EventTarget {
     return out;
   }
 
-  /** The lights of the receiver now: blue while it hears the guitar, amber at rest. */
+  /** The lights of the receiver now: blue while it hears the guitar, a dim white at rest. */
   stickPixels(now = performance.now()): Rgb[] {
     const fill = (c: Rgb) => Array.from({ length: STICK }, () => c);
     if (now - this.lastHeard < HEARD_MS) {
@@ -71,7 +71,7 @@ export class Reins extends EventTarget {
       return fill([0, b / 3, b]);
     }
     const b = 3 + (10 * (1 + Math.sin((now * 2 * Math.PI) / IDLE_BREATH_MS))) / 2;
-    return fill([b, b / 2, 0]);
+    return fill([b, b, b]);
   }
 }
 

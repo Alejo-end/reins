@@ -1,3 +1,6 @@
+import "./design/fonts.css";
+import "./design/tokens.css";
+import "./design/components.css";
 import "./style.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -130,7 +133,9 @@ const io = new IntersectionObserver(
       scene.side = sideOf(el);
       // the ghost hand belongs to the guitar's sections
       const handHere = el.id === "guitar";
-      scene.hand(handHere ? reins.hand : null);
+      // the drawing, the chain and the scene all start from the slider's height
+      if (handHere) setHand();
+      else scene.hand(null);
       scene.handBox(null);
       scene.fieldOn = el.id === "inside" ? 0 : 1;
       // a centred section draws its own picture: the scene steps back
@@ -155,11 +160,51 @@ ScrollTrigger.create({
 // ---- 01 the hand over the guitar ----------------------------------------------------------------
 const drawHand = handDiagram($("[data-diagram=hand]"));
 const handIn = $<HTMLInputElement>("[data-hand]");
-const handOut = $("[data-hand-out]");
 const handRead = $("[data-hand-read]");
+// the signal chain under the drawing: effect level, wireless, MIDI value
+const chain = $("[data-chain]");
+const cell = (k: string) => $(`[data-c=${k}]`, chain);
+const chainSteps = $$(".chain-step", chain);
+const pulse = document.createElement("span");
+pulse.className = "chain-pulse";
+pulse.setAttribute("aria-hidden", "true");
+chain.appendChild(pulse);
+let lastSent = -1e9;
+let chainSeen = false;
+new IntersectionObserver(([e]) => (chainSeen = e.isIntersecting)).observe(chain);
+let lastPulse = -1e9;
+// the chain's timing comes from the book's motion tokens
+const css = getComputedStyle(document.documentElement);
+const ms = (name: string) => parseFloat(css.getPropertyValue(name));
+const SENDING_MS = 300; // the toy shows "Sending" this long after the last message
+// each message the guitar sends runs once along the chain; at most one light at a time
+const sendPulse = () => {
+  const now = performance.now();
+  lastSent = now;
+  const D = ms("--d-slow");
+  if (reduce || !chainSeen || now - lastPulse < D) return;
+  lastPulse = now;
+  const w = chain.clientWidth;
+  const xs = chainSteps.map((el) => el.offsetLeft);
+  pulse.animate(
+    [
+      { transform: "translateX(0)", opacity: 0 },
+      { opacity: 1, offset: 0.08 },
+      { opacity: 1, offset: 0.92 },
+      { transform: `translateX(${xs[xs.length - 1]}px)`, opacity: 0 },
+    ],
+    { duration: D, easing: css.getPropertyValue("--ease-in-out").trim() },
+  );
+  chainSteps.forEach((el, i) => {
+    setTimeout(() => {
+      el.classList.add("lit");
+      setTimeout(() => el.classList.remove("lit"), ms("--d-fast"));
+    }, (xs[i] / Math.max(1, w)) * D);
+  });
+};
 const setHand = () => {
   const mm = Number(handIn.value);
-  handOut.textContent = `${mm} mm`;
+  handIn.setAttribute("aria-valuetext", `${mm} mm`);
   reins.setHand(mm);
   scene.hand(mm);
 };
@@ -168,13 +213,24 @@ handIn.addEventListener("focus", setHand);
 $("#guitar").addEventListener("pointerenter", () => reins.hand == null && setHand(), { once: true });
 
 // ---- the radio: each packet lights the field on the table ------------------------------------------
-reins.addEventListener("packet", () => scene.pulse("guitar"));
+reins.addEventListener("packet", () => {
+  scene.pulse("guitar");
+  sendPulse();
+});
 
 // ---- every view follows the model ------------------------------------------------------------------
 function update() {
   const now = performance.now();
   drawHand(reins.hand, reins.ringPixels(now));
-  if (reins.hand != null) handRead.textContent = `Effect level: ${Math.round((reins.dist / 127) * 100)}%`;
+  if (reins.hand == null) return;
+  const level = Math.round((reins.dist / 127) * 100);
+  const sending = now - lastSent < SENDING_MS;
+  cell("level").textContent = `${level}%`;
+  cell("radio").textContent = sending ? "Sending" : "Quiet";
+  cell("radio").classList.toggle("quiet", !sending);
+  cell("midi").textContent = String(reins.dist);
+  const said = `Effect level ${level}%, MIDI value ${reins.dist}`;
+  if (handRead.textContent !== said && !sending) handRead.textContent = said;
 }
 reins.addEventListener("change", update);
 // the lights breathe on their own: the drawings follow them while the page shows them
@@ -192,6 +248,7 @@ const STEPS: [string, string, string][] = [
   ["next", "Pickguard and case", "Designed and ready to print. Next is the first complete set."],
 ];
 const STEP_WORD: Record<string, string> = { done: "Done", now: "Now", next: "Next" };
-$("[data-steps]").innerHTML = STEPS.map(([k, t, d]) => `<li class="step step-${k}"><span class="step-k">${STEP_WORD[k]}</span><span class="step-t">${t}</span><span class="step-d">${d}</span></li>`).join("");
+const STEP_TAG: Record<string, string> = { done: "tag tag-ok", now: "tag tag-accent", next: "tag" };
+$("[data-steps]").innerHTML = STEPS.map(([k, t, d]) => `<li class="step step-${k}"><span class="${STEP_TAG[k]}">${STEP_WORD[k]}</span><span class="step-t">${t}</span><span class="step-d">${d}</span></li>`).join("");
 
 desktop.addEventListener("change", () => ScrollTrigger.refresh());

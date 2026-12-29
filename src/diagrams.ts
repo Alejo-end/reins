@@ -1,5 +1,5 @@
-// The line drawing of the hand demo, drawn the way the lid prints: thin grey lines, full white
-// where something happens, labels in capitals. It reads the demo in reins.ts.
+// The line drawing of the hand demo: thin grey lines, full ink where something happens, labels
+// in the mono face. It reads the demo in reins.ts.
 import { NEAR, FAR, RING, type Rgb } from "./reins";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -39,13 +39,13 @@ export function handDiagram(host: HTMLElement) {
     mk("text", { x: 31, y: yOf(mm) + 3.5, "text-anchor": "end", class: "small" }, sc, String(mm));
   }
   mk("line", { x1: 44, y1: yOf(NEAR), x2: 44, y2: yOf(FAR), class: "range-bar" }, sc);
-  mk("text", { x: 50, y: yOf(FAR) + 3.5, class: "small o" }, sc, "FULL");
+  mk("text", { x: 50, y: yOf(FAR) + 3.5, class: "small o" }, sc, "Full");
   mk("text", { x: 50, y: yOf(NEAR) + 3.5, class: "small o" }, sc, "0");
-  mk("text", { x: 50, y: yOf(600) + 3.5, class: "cap" }, sc, "MM");
+  mk("text", { x: 40, y: yOf(600) - 10, "text-anchor": "middle", class: "cap" }, sc, "mm");
   // the body, the plate with the eye, the sensor under it
   mk("path", { d: `M60 ${Y0}H112M188 ${Y0}H240M60 ${Y0 - 4}H112M188 ${Y0 - 4}H240M112 ${Y0 - 4}V${Y0 + 10}H188V${Y0 - 4}`, class: "ink" }, el);
   mk("rect", { x: X - 9, y: Y0 + 6, width: 18, height: 4, class: "ink" }, el);
-  mk("text", { x: 248, y: Y0 + 1, class: "cap" }, el, "PICKGUARD");
+  mk("text", { x: 248, y: Y0 + 1, class: "cap" }, el, "Pickguard");
   // the cone the sensor sees, and the hand
   const cone = mk("path", { class: "beam" }, el);
   const hand = mk("g", { class: "hand" }, el);
@@ -56,13 +56,15 @@ export function handDiagram(host: HTMLElement) {
     class: "ink",
   }, hand);
   mk("path", { d: "M8 -17C9 -12 8 -6 5 -2M52 -8C51 -5 50 -2 47 0M-30 1C-20 8 -4 10 8 6", class: "ink thin" }, hand);
+  // the lead runs under the scale labels, so a high hand never draws through them
   const lead = mk("line", { x1: 44, x2: X - 64, class: "lead" }, el);
+  el.insertBefore(lead, sc);
   const val = mk("text", { x: X + 84, class: "num" }, el);
   // the ring from above
   const RC = [338, 96], RR = 40;
   mk("circle", { cx: RC[0], cy: RC[1], r: 48, class: "ink" }, el);
   mk("circle", { cx: RC[0], cy: RC[1], r: 32, class: "ink" }, el);
-  mk("text", { x: RC[0], y: RC[1] + 72, "text-anchor": "middle", class: "cap" }, el, "RING");
+  mk("text", { x: RC[0], y: RC[1] + 72, "text-anchor": "middle", class: "cap" }, el, "Ring");
   const px: SVGRectElement[] = [];
   for (let i = 0; i < RING; i++) {
     const a = ((11.25 + 22.5 * i) * Math.PI) / 180;
@@ -81,7 +83,7 @@ export function handDiagram(host: HTMLElement) {
     hand.setAttribute("transform", `translate(${X} ${y})`);
     lead.setAttribute("y1", String(y));
     lead.setAttribute("y2", String(y));
-    val.setAttribute("y", String(y - 16));
+    val.setAttribute("y", String(Math.max(14, y - 16))); // kept inside the drawing for a high hand
     val.textContent = `${Math.round(h)} mm`;
     ring.forEach((c, i) => {
       const l = lift(c);
