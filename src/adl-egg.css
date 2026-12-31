@@ -1,20 +1,27 @@
-/* The 3D monogram over the page (src/adl-egg.ts). Loaded with it. */
+/* The 3D monogram over the page (adl-egg.ts), loaded with it. Shared file:
+   keep it byte identical next to adl-mark.ts in four-site, h2h-site,
+   reins-site and the portfolio. Colours come from --adl-ink and --adl-bg. */
 dialog.adl-egg {
   position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0; overflow: hidden;
-  background: var(--sunken); color: var(--ink);
-  animation: adl-egg-in var(--d-slow) var(--ease-out) both;
+  background: var(--adl-bg); color: var(--adl-ink);
+  animation: adl-egg-in 400ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 dialog.adl-egg:focus { outline: none; }
-dialog.adl-egg::backdrop { background: var(--sunken); }
+dialog.adl-egg::backdrop { background: var(--adl-bg); }
 dialog.adl-egg canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 dialog.adl-egg canvas:active { cursor: grabbing; }
+/* the close button mirrors the mark: the same 44 px target, top right */
 .adl-egg-close {
-  position: absolute; top: max(var(--s2), env(safe-area-inset-top)); right: max(var(--s2), env(safe-area-inset-right));
-  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-  border: var(--stroke-hairline) solid var(--rule-control); border-radius: var(--r-pill);
-  background: transparent; color: var(--ink-2); cursor: pointer;
-  transition: background-color var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out);
+  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px);
+  right: calc(max(var(--adl-x, 20px), env(safe-area-inset-right, 0px)) - 6px);
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0;
+  border: 0; border-radius: 10px; background: transparent; color: var(--adl-ink); cursor: pointer;
+  transition: background-color 150ms ease-out;
 }
-.adl-egg-close:hover { background: var(--hover); color: var(--ink); }
+.adl-egg-close:hover { background: color-mix(in srgb, var(--adl-ink) 9%, transparent); }
+.adl-egg-close:active { background: color-mix(in srgb, var(--adl-ink) 16%, transparent); }
+.adl-egg-close:focus { outline: none; }
+.adl-egg-close:focus-visible { outline: 2px solid var(--adl-ink); outline-offset: 0; }
 @keyframes adl-egg-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { dialog.adl-egg { animation: none; } }

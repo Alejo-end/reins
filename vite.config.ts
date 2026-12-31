@@ -13,10 +13,10 @@ const fontLicences = (): Plugin => ({
   },
 });
 
-// The monogram in the bar, drawn from the same points as the 3D one (src/adl-egg.ts)
+// The monogram at the top left of the bar, fitted to the pixel grid (src/adl-mark.ts)
 const adlMark = (): Plugin => ({
   name: "adl-mark",
-  transformIndexHtml: (html) => html.replace("<!--adl-mark-->", adlSvg("adl-svg", 24)),
+  transformIndexHtml: (html) => html.replace("<!--adl-mark-->", adlSvg()),
 });
 
 // BASE is the path the site is served from: "/" locally, "/reins/" on GitHub Pages.
@@ -29,7 +29,7 @@ export default defineConfig({
     target: "es2022",
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 900, // three.js is most of it
-    // three.js and the light, shared by the scene and the 3D monogram (src/adl-egg.ts), in one chunk named for them
+    // three.js and the light in one chunk named for them; three.js is shared with the 3D monogram (src/adl-egg.ts)
     rollupOptions: { output: { manualChunks: (id) => (/node_modules\/three\/build\/|RoomEnvironment\.js$|src\/studio\.ts$/.test(id) ? "three" : undefined) } },
   },
 });

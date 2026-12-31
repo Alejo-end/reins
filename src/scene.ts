@@ -204,7 +204,7 @@ export class ReinsScene extends HTMLElement {
     this.renderer = renderer;
     const touch = matchMedia("(pointer: coarse)").matches;
     renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.75 : 2));
-    // the renderer's tone and the light, shared with the 3D monogram (src/studio.ts)
+    // the renderer's tone and the light (src/studio.ts)
     studio(renderer, this.scene);
     this.scene.add(this.pivot);
     this.pivot.add(this.world);

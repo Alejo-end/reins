@@ -1,0 +1,40 @@
+/* The ADL monogram at the top left of the page. Shared file: keep it byte
+   identical in four-site/src/adl.css, h2h-site/src/adl.css,
+   reins-site/src/adl.css and portfolio/src/components/adl.css (see adl-mark.ts).
+
+   The page sets two colours: --adl-ink (its text colour) and --adl-bg (its
+   background). The bar the mark sits in must be positioned (absolute, fixed,
+   sticky or relative) and start at the top left of the page.
+
+   The drawing is 32 px square, 16 px from the top and one gutter from the
+   left: 20 px on a phone, growing to 48 px on a wide screen, always a whole
+   pixel. Around it is a 44 px target. */
+:root {
+  --adl-x: clamp(20px, 6.4vw - 5px, 48px);
+  --adl-x: round(down, clamp(20px, 6.4vw - 5px, 48px), 1px);
+}
+.adl {
+  position: absolute; z-index: 1;
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  left: calc(max(var(--adl-x), env(safe-area-inset-left, 0px)) - 6px);
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0;
+  border-radius: 10px; color: var(--adl-ink); background: transparent; cursor: pointer;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease-out;
+}
+.adl:hover { background: color-mix(in srgb, var(--adl-ink) 9%, transparent); }
+.adl:active { background: color-mix(in srgb, var(--adl-ink) 16%, transparent); }
+.adl:focus { outline: none; }
+.adl:focus-visible { outline: 2px solid var(--adl-ink); outline-offset: 0; }
+.adl-svg { display: block; width: 32px; height: 32px; overflow: visible; }
+/* one drawing per device pixel ratio, each on its own pixel grid */
+.adl-svg g { display: none; }
+.adl-svg .adl-x2 { display: inline; }
+@media (max-resolution: 1.49dppx) {
+  .adl-svg .adl-x1 { display: inline; }
+  .adl-svg .adl-x2 { display: none; }
+}
+@media (min-resolution: 2.5dppx) {
+  .adl-svg .adl-x3 { display: inline; }
+  .adl-svg .adl-x2 { display: none; }
+}
