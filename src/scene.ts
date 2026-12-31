@@ -21,13 +21,13 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import PARTS from "./parts.json";
 import type { Rgb } from "./reins";
 import { Hand, Field, GuitarGhost, type GuitarShape } from "./ghosts";
 import GUITAR from "./guitar.json";
 import POD_AT from "./pod.json";
+import { studio } from "./studio";
 import { makePlan, poses, STAGE, type Plan, type Pose, type Step } from "./motion";
 
 type Unit = "guitar" | "receiver";
@@ -204,20 +204,9 @@ export class ReinsScene extends HTMLElement {
     this.renderer = renderer;
     const touch = matchMedia("(pointer: coarse)").matches;
     renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.75 : 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setClearColor(0x000000, 0);
-
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environmentIntensity = 0.75;
-    const key = new THREE.DirectionalLight(0xfff3e6, 2.4);
-    key.position.set(-300, 520, 420);
-    const rim = new THREE.DirectionalLight(0xffc8a0, 1.3);
-    rim.position.set(480, 140, -520);
-    const fill = new THREE.HemisphereLight(0xb4b0aa, 0x0a0a0b, 0.45);
-    this.scene.add(key, rim, fill, this.pivot);
+    // the renderer's tone and the light, shared with the 3D monogram (src/studio.ts)
+    studio(renderer, this.scene);
+    this.scene.add(this.pivot);
     this.pivot.add(this.world);
     this.world.add(this.units.guitar, this.units.receiver);
 

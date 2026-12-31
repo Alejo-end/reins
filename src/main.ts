@@ -67,12 +67,36 @@ scene.stick = (now) => reins.stickPixels(now);
 if (import.meta.env.DEV) Object.assign(window, { reins, scene });
 
 // ---- smooth scroll -----------------------------------------------------------------------------
-if (!reduce) {
-  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true });
+const lenis = reduce ? null : new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, anchors: true });
+if (lenis) {
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+
+// ---- the monogram in the bar ----------------------------------------------------------------------
+// Four presses within two seconds open it in 3D. The code loads only then.
+const adl = $(".adl");
+let presses: number[] = [];
+let adlOpen = false;
+const press = () => {
+  const now = performance.now();
+  presses = presses.filter((t) => now - t < 2000);
+  presses.push(now);
+  if (presses.length < 4 || adlOpen) return;
+  presses = [];
+  adlOpen = true;
+  const closed = () => (adlOpen = false);
+  import("./adl-egg")
+    .then((m) => m.openEgg(adl, { lock: () => lenis?.stop(), unlock: () => lenis?.start(), closed }) || closed())
+    .catch(closed);
+};
+adl.addEventListener("click", press);
+adl.addEventListener("keydown", (e) => {
+  if ((e.key !== "Enter" && e.key !== " ") || e.repeat) return;
+  e.preventDefault();
+  press();
+});
 
 // ---- the stage: apart, together, linked -----------------------------------------------------------
 const note = $("#stage-note");
