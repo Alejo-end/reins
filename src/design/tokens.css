@@ -83,7 +83,7 @@
   --ink: oklch(23.3% 0.000 0); /* #1e1e1e */
   --ink-2: oklch(39.4% 0.000 0); /* #464646 */
   --mute: oklch(52.2% 0.000 0); /* #696969 */
-  --rule-control: oklch(64.9% 0.000 0); /* #8f8f8f */
+  --rule-control: oklch(62.5% 0.000 0); /* #878787 */
   --faint: oklch(74.0% 0.000 0); /* #ababab */
   --accent: oklch(23.3% 0.000 0); /* #1e1e1e */
   --accent-on: oklch(98.5% 0.000 0); /* #fafafa */
@@ -113,7 +113,7 @@
     --ink: oklch(91.9% 0.000 0); /* #e4e4e4 */
     --ink-2: oklch(76.4% 0.000 0); /* #b2b2b2 */
     --mute: oklch(64.6% 0.000 0); /* #8e8e8e */
-    --rule-control: oklch(49.5% 0.000 0); /* #626262 */
+    --rule-control: oklch(51.6% 0.000 0); /* #686868 */
     --faint: oklch(42.0% 0.000 0); /* #4d4d4d */
     --accent: oklch(91.9% 0.000 0); /* #e4e4e4 */
     --accent-on: oklch(17.0% 0.000 0); /* #0f0f0f */
@@ -142,7 +142,7 @@
   --ink: oklch(91.9% 0.000 0); /* #e4e4e4 */
   --ink-2: oklch(76.4% 0.000 0); /* #b2b2b2 */
   --mute: oklch(64.6% 0.000 0); /* #8e8e8e */
-  --rule-control: oklch(49.5% 0.000 0); /* #626262 */
+  --rule-control: oklch(51.6% 0.000 0); /* #686868 */
   --faint: oklch(42.0% 0.000 0); /* #4d4d4d */
   --accent: oklch(91.9% 0.000 0); /* #e4e4e4 */
   --accent-on: oklch(17.0% 0.000 0); /* #0f0f0f */
