@@ -1,7 +1,8 @@
 /* REINS on the design book: tokens, faces and components come from src/design (synced from the
    book, never edited here). This file only places them. The page is locked dark: the 3D scene,
    the hero stills and the renders are all shot on black. Lit things (the ring, the signal) are
-   drawn in --ink, the colour of the light bar; the accent stays for links and focus. */
+   drawn in --ink, and so are links and focus. Hue stays on the device, its blue link
+   light (src/reins.ts) and the green Done tag. */
 
 /* ---- ground ------------------------------------------------------------------------------------ */
 html { scroll-padding-top: calc(var(--head-h) + var(--s1)); background: var(--bg); }

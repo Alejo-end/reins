@@ -8,9 +8,9 @@ import * as THREE from "three";
 import { handGeometry } from "./hand";
 
 // light only, no hue: the page is black and white like the print on the lid
-const PALE = new THREE.Color(0xf4f2ec);
-const SILVER = new THREE.Color(0xb9bcc2); // a cooler grey, so the hand and the guitar read apart
-const FIELD = new THREE.Color(0x8c8b88); // the rings on the table: dimmer, they add up where they cross
+const PALE = new THREE.Color(0xf2f2f2);
+const SILVER = new THREE.Color(0xbcbcbc); // a darker grey, so the hand and the guitar read apart
+const FIELD = new THREE.Color(0x8b8b8b); // the rings on the table: dimmer, they add up where they cross
 
 const ghostVert = /* glsl */ `
   varying vec3 vN;
